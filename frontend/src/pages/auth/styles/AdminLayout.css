@@ -1,0 +1,52 @@
+/* AdminLayout.css */
+
+.admin-dashboard-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar {
+  width: 220px;
+  background: linear-gradient(to bottom, #003366, #0059b3);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 15px;
+  box-shadow: none;         /* ✅ Removes any black shadow */
+  border-right: none;       /* ✅ Removes black border line */
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.sidebar button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  padding: 10px 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+.sidebar button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.admin-content {
+  flex-grow: 1;
+  padding: 30px;
+  background-color: #f4f9ff;
+  overflow-y: auto;
+}

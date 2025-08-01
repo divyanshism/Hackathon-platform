@@ -1,0 +1,402 @@
+/* ===== BASE STYLES ===== */
+.create-hackathon-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.create-hackathon-container h2 {
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* ===== FORM LAYOUT ===== */
+.hackathon-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1.8rem;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+/* ===== INPUT STYLES ===== */
+input[type="text"],
+input[type="number"],
+input[type="datetime-local"],
+textarea,
+select {
+  padding: 0.85rem 1.2rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  background: #fafafa;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="datetime-local"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #4361ee;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+  background: #fff;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+}
+
+/* ===== QUIZ SECTION ===== */
+.quiz-section {
+  border-top: 1px solid #eee;
+  padding-top: 1.8rem;
+  margin-top: 1rem;
+}
+
+.quiz-section h3 {
+  color: #1a1a1a;
+  margin-bottom: 1.8rem;
+  font-size: 1.3rem;
+}
+
+.question-card {
+  background-color: #f8f9fa;
+  padding: 1.8rem;
+  border-radius: 10px;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  border: 1px solid #eee;
+  transition: all 0.3s ease;
+}
+
+.question-card:hover {
+  border-color: #e0e0e0;
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.question-header h4 {
+  margin: 0;
+  color: #4361ee;
+  font-size: 1.1rem;
+}
+
+.options-section {
+  margin-top: 1.5rem;
+}
+
+.options-section label {
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.option-row input[type="radio"] {
+  min-width: 18px;
+  min-height: 18px;
+  cursor: pointer;
+  accent-color: #4361ee;
+}
+
+.option-row input[type="text"] {
+  flex: 1;
+  padding: 0.7rem 1rem;
+}
+
+/* ===== BUTTON STYLES ===== */
+button {
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+}
+
+.submit-btn {
+  background-color: #4361ee;
+  color: white;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  margin-top: 1rem;
+  align-self: flex-start;
+  box-shadow: 0 2px 6px rgba(67, 97, 238, 0.3);
+}
+
+.submit-btn:hover {
+  background-color: #3a56d4;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(67, 97, 238, 0.3);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.submit-btn:disabled {
+  background-color: #95a5a6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.add-btn {
+  background-color: #4cc9f0;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.add-btn:hover {
+  background-color: #3ab7dd;
+}
+
+.add-btn:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.remove-btn {
+  background-color: #f72585;
+  color: white;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.remove-btn.small {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+  border-radius: 6px;
+}
+
+.remove-btn:hover {
+  background-color: #e5177b;
+}
+
+/* ===== VALIDATION STYLES ===== */
+.error {
+  border-color: #f72585 !important;
+  background: #fff5f8 !important;
+}
+
+.error-text {
+  color: #f72585;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.error-message {
+  background-color: #fff5f8;
+  color: #f72585;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #f72585;
+  font-weight: 500;
+}
+
+.success-message {
+  background-color: #f0fdf4;
+  color: #16a34a;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #16a34a;
+  font-weight: 500;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.question-card {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+@media (max-width: 768px) {
+  .create-hackathon-container {
+    padding: 1.5rem;
+    margin: 1rem;
+    border-radius: 0;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .question-card {
+    padding: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .option-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .option-row input[type="text"] {
+    width: 100%;
+  }
+}
+/* ===== MODAL STYLES ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  transform: translateY(0);
+  animation: slideUp 0.3s ease-out;
+}
+
+.modal-header {
+  padding: 1.2rem;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  color: #2e7d32;
+  font-size: 1.3rem;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+  padding: 0 0.5rem;
+}
+
+.modal-body {
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.success-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1.5rem;
+  background-color: #e8f5e9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-icon svg {
+  width: 36px;
+  height: 36px;
+  color: #2e7d32;
+}
+
+.modal-body p {
+  font-size: 1.1rem;
+  color: #333;
+  margin: 0;
+}
+
+.modal-footer {
+  padding: 1rem;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-confirm-btn {
+  background-color: #2e7d32;
+  color: white;
+  padding: 0.6rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.modal-confirm-btn:hover {
+  background-color: #1b5e20;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

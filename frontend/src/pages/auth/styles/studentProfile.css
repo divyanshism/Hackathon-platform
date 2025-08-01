@@ -1,0 +1,200 @@
+/* styles/studentProfile.css */
+
+/* Base Styles */
+.profile-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  color: #2d3748;
+}
+
+/* Profile Card */
+.profile-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 1.8rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.profile-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.2rem;
+  color: #2b6cb0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.profile-card p {
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.profile-card strong {
+  min-width: 80px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+/* Stars Rating */
+.stars {
+  color: #ecc94b;
+  margin-left: 0.3rem;
+}
+
+/* History Section */
+.history-section, 
+.project-submission-section {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 1.8rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.history-section h2, 
+.project-submission-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.2rem;
+  color: #2b6cb0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Table Styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+thead {
+  background-color: #4299e1;
+  color: white;
+}
+
+th, td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #edf2f7;
+}
+
+th {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+tr:hover {
+  background-color: #ebf8ff;
+}
+
+/* Project Cards */
+.project-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border-color: #90cdf4;
+}
+
+.project-card p {
+  margin-bottom: 0.6rem;
+}
+
+.project-card strong {
+  min-width: 100px;
+  display: inline-block;
+}
+
+/* Links */
+.link {
+  color: #3182ce;
+  text-decoration: none;
+  word-break: break-all;
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+}
+
+.link:hover {
+  text-decoration: underline;
+  background-color: #ebf8ff;
+}
+
+/* Empty States */
+.empty-state {
+  color: #718096;
+  font-size: 1rem;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 0 1rem;
+    gap: 1.5rem;
+  }
+  
+  .profile-card, 
+  .history-section, 
+  .project-submission-section {
+    padding: 1.2rem;
+  }
+  
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  
+  .project-card p {
+    flex-direction: column;
+  }
+  
+  .project-card strong {
+    min-width: auto;
+    margin-bottom: 0.2rem;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.profile-card {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.history-section {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.project-submission-section {
+  animation: fadeIn 0.6s ease-out;
+}

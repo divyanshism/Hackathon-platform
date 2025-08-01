@@ -1,0 +1,117 @@
+/* styles/adminTeam.css */
+.teams-container {
+  padding: 2rem;
+  background-color: #f9fafb;
+  min-height: calc(100vh - 64px);
+}
+
+.teams-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.loading-state,
+.error-state,
+.empty-state {
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  font-size: 1.1rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.loading-state {
+  background-color: #ebf8ff;
+  color: #3182ce;
+  border: 1px dashed #90cdf4;
+}
+
+.error-state {
+  background-color: #fff5f5;
+  color: #e53e3e;
+  border: 1px solid #fc8181;
+}
+
+.empty-state {
+  background-color: #f7fafc;
+  color: #a0aec0;
+  border: 1px dashed #cbd5e0;
+}
+
+.teams-table-container {
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 
+              0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.teams-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+.teams-table th {
+  background-color: #4a5568;
+  color: white;
+  text-align: left;
+  padding: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+}
+
+.teams-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  color: #4a5568;
+}
+
+.teams-table tbody tr {
+  transition: background-color 0.2s;
+}
+
+.teams-table tbody tr:hover {
+  background-color: #f7fafc;
+}
+
+.members-list {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  max-height: 120px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.members-list li {
+  padding: 0.25rem 0;
+  font-size: 0.9rem;
+}
+
+.members-list li:not(:last-child) {
+  border-bottom: 1px solid #edf2f7;
+}
+
+/* Scrollbar styling for members list */
+.members-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.members-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.members-list::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+}
+
+.members-list::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
