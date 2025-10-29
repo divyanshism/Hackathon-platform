@@ -4,6 +4,8 @@
   --blue-hover: #2563eb;
   --primary-green: #10b981;
   --green-hover: #059669;
+  --primary-orange: #f59e0b;
+  --orange-hover: #d97706;
   --text-dark: #1f2937;
   --text-light: #6b7280;
   --bg-light: #f9fafb;
@@ -21,6 +23,13 @@
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-light);
   min-height: 100vh;
+}
+
+.student-hackathons h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
 }
 
 .student-hackathons h2 {
@@ -44,6 +53,85 @@
   border-radius: 2px;
 }
 
+/* ===== HEADER STYLES ===== */
+.hackathon-header {
+  margin-bottom: 2.5rem;
+}
+
+.header-content p {
+  color: var(--text-light);
+  font-size: 1.125rem;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.controls {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.search-bar {
+  flex: 1;
+  min-width: 300px;
+  position: relative;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 0.875rem 1.25rem 0.875rem 3rem;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  font-size: 1rem;
+  box-shadow: var(--card-shadow);
+  transition: var(--transition);
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.search-bar svg {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--text-light);
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.95rem;
+}
+
+.filter-btn:hover {
+  border-color: var(--primary-blue);
+  color: var(--primary-blue);
+}
+
+.filter-btn.active {
+  background: var(--primary-blue);
+  border-color: var(--primary-blue);
+  color: white;
+}
+
 /* ===== GRID LAYOUT ===== */
 .hackathon-grid {
   display: grid;
@@ -54,24 +142,35 @@
 }
 
 /* ===== CARD STYLES ===== */
-.hack-card {
+/* .hack-card {
   position: relative;
   overflow: hidden;
   padding: 1.75rem;
   width: 100%;
   min-height: 0;
   max-width: 100%;
-  box-sizing: border-box;
-  background: white;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: var(--border-radius);
-  box-shadow: var(--card-shadow);
-  transition: var(--transition);
+  box-sizing: border-box; */
+
+  /* 👇 White background removed, replaced with dark gradient */
+  /* background: linear-gradient(135deg, rgba(20, 25, 60, 0.95), rgba(30, 20, 60, 0.9)); */
+  
+  /* 👇 Border color matched to dark theme */
+  /* border: 1px solid rgba(255, 255, 255, 0.12); */
+
+  /* border-radius: var(--border-radius); */
+
+  /* 👇 Soft neon-style glow */
+  /* box-shadow: 0 8px 25px rgba(0, 255, 255, 0.08),
+              0 4px 15px rgba(255, 0, 200, 0.06); */
+
+  /* transition: var(--transition);
   display: flex;
   flex-direction: column;
-}
+  color: #e0e0f5;
+} */
 
-.hack-card:hover {
+
+/* .hack-card:hover {
   box-shadow: var(--card-shadow-hover);
   transform: translateY(-4px);
   border-color: rgba(0, 0, 0, 0.12);
@@ -85,6 +184,18 @@
   width: 100%;
   height: 4px;
   background: linear-gradient(to right, var(--primary-blue), var(--primary-green));
+}
+
+.status-badge {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  z-index: 2;
 }
 
 .hack-card-content {
@@ -115,6 +226,27 @@
   border-radius: 3px;
 }
 
+.hack-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+.meta-item svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
 .hack-card p {
   color: var(--text-light);
   line-height: 1.6;
@@ -127,10 +259,10 @@
   margin-top: auto;
   padding-top: 1.25rem;
   border-top: 1px solid rgba(0, 0, 0, 0.05);
-}
+} */
 
 /* ===== BUTTON STYLES ===== */
-.button-container {
+/* .button-container {
   display: flex;
   gap: 1rem;
 }
@@ -164,20 +296,26 @@
   color: white;
 }
 
-.btn-quiz:hover {
+.btn-quiz:hover:not(:disabled) {
   background-color: var(--blue-hover);
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
 }
 
-.btn-project:hover {
+.btn-project:hover:not(:disabled) {
   background-color: var(--green-hover);
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
 }
 
+.btn-quiz:disabled, .btn-project:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.7;
+} */
+
 /* ===== EMPTY STATE ===== */
-.empty-state {
+/* .empty-state {
   text-align: center;
   padding: 3rem 2rem;
   color: var(--text-light);
@@ -185,6 +323,11 @@
   border-radius: var(--border-radius);
   box-shadow: var(--card-shadow);
   grid-column: 1 / -1;
+}
+
+.empty-state.error-state {
+  background: #fff5f5;
+  border: 1px solid #fee2e2;
 }
 
 .empty-state svg {
@@ -196,8 +339,39 @@
 
 .empty-state p {
   font-size: 1.125rem;
-  margin-bottom: 0;
+  margin-bottom: 1.5rem;
 }
+
+.retry-btn {
+  padding: 0.75rem 1.75rem;
+  border-radius: 8px;
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.retry-btn:hover {
+  background: var(--blue-hover);
+  transform: translateY(-2px);
+}
+
+.clear-search {
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.clear-search:hover {
+  border-color: var(--primary-blue);
+  color: var(--primary-blue);
+} */
 
 /* ===== LOADING SKELETON ===== */
 .skeleton-card {
@@ -254,5 +428,24 @@
   
   .hack-card {
     padding: 1.5rem;
+  }
+  
+  .controls {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .search-bar {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-hackathons h1 {
+    font-size: 1.75rem;
+  }
+  
+  .student-hackathons h2 {
+    font-size: 1.5rem;
   }
 }

@@ -1,0 +1,65 @@
+Comprehensive Coverage - 50+ questions covering all hackathon aspects:
+
+Registration & eligibility
+
+Team formation & rules
+
+Logistics (venue, food, accommodation)
+
+Technical requirements
+
+Prizes & judging
+
+Special accommodations
+
+Realistic Questions - Based on common hackathon inquiries:
+
+Team size limits
+
+Project requirements
+
+Hardware availability
+
+Travel arrangements
+
+Submission guidelines
+
+Practical Information - Includes:
+
+Dates and timelines
+
+Prize breakdowns
+
+Technical specifications
+
+Emergency contacts
+
+Special accommodations
+
+Natural Language Variations - Accounts for different phrasings:
+
+"how do I register" vs "registration process"
+
+"what should I bring" vs "required items"
+
+"are there prizes" vs "prize information"
+
+Lowercase Matching - All questions in lowercase for:
+
+Case-insensitive matching
+
+Punctuation-insensitive queries
+
+Flexible user input handling
+
+Categorized Topics:
+
+Registration (8 questions)
+
+Participation Rules (12 questions)
+
+Logistics (15 questions)
+
+Technical (10 questions)
+
+Prizes/Judging (7 questions)

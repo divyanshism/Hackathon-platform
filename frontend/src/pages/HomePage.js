@@ -1,8 +1,13 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import './auth/styles/homePage.css';
-import { FaBars, FaTimes } from 'react-icons/fa';
-import { motion } from 'framer-motion';
+import '../pages/auth/styles/homePage.css';
+import { FaTwitter, FaLinkedin, FaFacebook, FaYoutube } from "react-icons/fa";
+
+
+import { FaBalanceScale, FaQuestionCircle, FaEnvelope, FaBars, FaTimes } from 'react-icons/fa';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
+
 
 const HomePage = () => {
   const navigate = useNavigate();
@@ -17,6 +22,7 @@ const HomePage = () => {
     projects: 0
   });
 
+  // Add two more hackathons to the existing array
   const hackathons = [
     {
       title: 'Social Summer of Code (SSoC) 2025',
@@ -24,7 +30,7 @@ const HomePage = () => {
       startDate: 'Aug 1 2025',
       endDate: 'Aug 30 2025',
       desc: 'Register Now',
-      image: '/images/ssoc.jpg',
+      image: '/images/01.avif',
       path: '/hackathons/ssoc',
       featured: true,
       description: 'Join the biggest summer coding event of the year! Collaborate, create, and innovate with developers worldwide.'
@@ -35,7 +41,7 @@ const HomePage = () => {
       startDate: 'Jul 1 2025',
       endDate: 'Jul 26 2025',
       desc: 'Register Now',
-      image: '/images/web3.jpg',
+      image: '/images/02.jpg',
       path: '/hackathons/web3',
       description: 'Explore the future of decentralized applications. Build on blockchain and win amazing prizes!'
     },
@@ -45,7 +51,7 @@ const HomePage = () => {
       startDate: 'Sep 1 2025',
       endDate: 'Sep 15 2025',
       desc: 'Register Now',
-      image: '/images/ai.jpg',
+      image: '/images/03.jpg',
       path: '/hackathons/ai',
       description: 'Create intelligent solutions using machine learning and AI. Transform industries with your innovations.'
     },
@@ -55,17 +61,18 @@ const HomePage = () => {
       startDate: 'Sep 20 2025',
       endDate: 'Oct 10 2025',
       desc: 'Register Now',
-      image: '/images/games.jpg',
+      image: '/images/04.jpg',
       path: '/hackathons/games',
       description: 'Design and develop the next generation of gaming experiences. From concept to playable prototype.'
     },
+    // New Hackathons
     {
       title: 'FinTech Challenge',
       date: 'Nov 15 2025',
       startDate: 'Nov 1 2025',
       endDate: 'Nov 15 2025',
       desc: 'Register Now',
-      image: '/images/fintech.jpg',
+      image: '/images/05.jpg',
       path: '/hackathons/fintech',
       description: 'Revolutionize the financial industry with cutting-edge technology solutions and innovative approaches.'
     },
@@ -75,7 +82,7 @@ const HomePage = () => {
       startDate: 'Dec 1 2025',
       endDate: 'Dec 10 2025',
       desc: 'Register Now',
-      image: '/images/healthtech.jpg',
+      image: '/images/06.jpg',
       path: '/hackathons/healthtech',
       description: 'Build technologies that improve healthcare access, delivery, and outcomes for everyone.'
     }
@@ -85,9 +92,40 @@ const HomePage = () => {
     { title: 'AI & Machine Learning', desc: 'Build intelligent systems that learn and adapt.', color: '#6C63FF' },
     { title: 'Web3 & Blockchain', desc: 'Create decentralized applications of the future.', color: '#FF6584' },
     { title: 'Sustainability Tech', desc: 'Develop solutions for a greener planet.', color: '#48BB78' },
+     {
+    title: "Blockchain Revolution",
+    desc: "Build decentralized applications, smart contracts, and explore Web3 technologies",
+    color: "#9b59b6" // Purple
+  },
+  {
+    title: "AI & Machine Learning",
+    desc: "Create intelligent solutions using neural networks, NLP, and predictive models",
+    color: "#3498db" // Blue
+  },
+  {
+    title: "Cybersecurity Frontier",
+    desc: "Develop tools for threat detection, encryption, and digital privacy",
+    color: "#e74c3c" // Red
+  },
+  {
+    title: "Cloud & DevOps",
+    desc: "Build scalable cloud infrastructure and automate deployment pipelines",
+    color: "#f39c12" // Orange
+  },
+  {
+    title: "IoT & Embedded Systems",
+    desc: "Connect physical devices and create smart hardware solutions",
+    color: "#2ecc71" // Green
+  },
+  {
+    title: "AR/VR Experiences",
+    desc: "Design immersive realities for gaming, education, and enterprise",
+    color: "#1abc9c" // Teal
+  },
+
   ];
 
-  // Rotate featured hackathon
+  // Rotate featured hackathon every 5 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       setFeaturedHackathon(prev => (prev + 1) % hackathons.length);
@@ -110,25 +148,25 @@ const HomePage = () => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          // Animate stats counting
           const durations = [2000, 1800, 1600, 2200];
           const finalValues = [500, 20, 10, 48];
-          const statKeys = ['hackers', 'hackathons', 'teams', 'projects'];
           
-          statKeys.forEach((key, index) => {
+          finalValues.forEach((value, index) => {
             let start = 0;
-            const increment = finalValues[index] / (durations[index] / 16);
+            const increment = value / (durations[index] / 16);
             const timer = setInterval(() => {
               start += increment;
-              if (start >= finalValues[index]) {
+              if (start >= value) {
                 clearInterval(timer);
                 setAnimatedStats(prev => ({
                   ...prev,
-                  [key]: finalValues[index]
+                  [Object.keys(prev)[index]]: value
                 }));
               } else {
                 setAnimatedStats(prev => ({
                   ...prev,
-                  [key]: Math.ceil(start)
+                  [Object.keys(prev)[index]]: Math.ceil(start)
                 }));
               }
             }, 16);
@@ -149,83 +187,27 @@ const HomePage = () => {
     };
   }, []);
 
-  // Close menu when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (isMenuOpen && !e.target.closest('.tech-nav')) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isMenuOpen]);
-
   return (
     <div className="tech-homepage">
-      {/* Skip to content link */}
-      <a href="#main-content" className="skip-link">Skip to content</a>
+      {/* Enhanced Glassmorphism Navbar with Gradient */}
+      
 
-      {/* Navbar */}
-      <nav 
-        className={`tech-nav ${scrolled ? 'scrolled' : ''} ${isMenuOpen ? 'menu-open' : ''}`} 
-        aria-label="Main navigation"
-      >
-        <div className="tech-nav-container">
-          <div className="tech-logo">
-            <span className="glow rainbow-text">AQUA</span>HACK 2025
-          </div>
-          
-          <div 
-            className="mobile-toggle" 
-            onClick={() => setIsMenuOpen(!isMenuOpen)} 
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMenuOpen}
-          >
-            {isMenuOpen ? <FaTimes /> : <FaBars />}
-          </div>
-          
-          <div className={`nav-links ${isMenuOpen ? 'show' : ''}`}>
-            <a href="#about" onClick={() => setIsMenuOpen(false)}>About</a>
-            <a href="#tracks" onClick={() => setIsMenuOpen(false)}>Tracks</a>
-            <a href="#schedule" onClick={() => setIsMenuOpen(false)}>Schedule</a>
-            <a href="#prizes" onClick={() => setIsMenuOpen(false)}>Prizes</a>
-            <a href="#faq" onClick={() => setIsMenuOpen(false)}>FAQ</a>
-          </div>
-          
-          <div className="tech-nav-buttons">
-            <motion.button 
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => navigate('/login')} 
-              className="home-button login-btn gradient-btn"
-              aria-label="Login"
-            >
-              Login
-            </motion.button>
-            <motion.button 
-              whileHover={{ scale: 1.05, boxShadow: "0 0 15px #ff00c8" }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => navigate('/register')} 
-              className="home-button register-btn gradient-btn-pink"
-              aria-label="Register"
-            >
-              Register
-            </motion.button>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <header className="tech-hero" id="main-content">
+      {/* Particle Background Hero Section with Animated Gradient */}
+      <header className="tech-hero">
         <div className="animated-gradient"></div>
         <div className="particles">
           {[...Array(30)].map((_, i) => (
             <motion.div 
               key={i} 
               className="particle"
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: [0, 1, 0], scale: [0.5, 1.5, 1] }}
+              initial={{ 
+                opacity: 0,
+                scale: 0.5
+              }}
+              animate={{ 
+                opacity: [0, 1, 0],
+                scale: [0.5, 1.5, 1]
+              }}
               transition={{ 
                 duration: Math.random() * 5 + 3,
                 repeat: Infinity,
@@ -250,10 +232,7 @@ const HomePage = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-           <h2 className="blue-heading">
-  <span className="blue-anim">BUILD</span> THE FUTURE
-</h2>
-
+            <span className="rainbow-anim-bold">BUILD</span> <span className='rainbow-anim-soft'>THE FUTURE</span> 
           </motion.h1>
           
           <motion.p 
@@ -279,7 +258,7 @@ const HomePage = () => {
               whileTap={{ scale: 0.95 }}
               className="cta-button"
               onClick={() => navigate('/register')}
-              aria-label="Join AquaHack 2025"
+              aria-label="Join Now"
             >
               Join Now ➜
             </motion.button>
@@ -303,8 +282,8 @@ const HomePage = () => {
         </div>
       </header>
 
-      {/* Stats Section */}
-      <section className="tech-stats" ref={statsRef} aria-label="Hackathon statistics">
+      {/* Animated Stats Section with Counting Effect */}
+      <section className="tech-stats" ref={statsRef} aria-label="Hackathon stats">
         <div className="tech-stat">
           <div className="tech-stat-number">{animatedStats.hackers}+</div>
           <div className="tech-stat-label">Registered Hackers</div>
@@ -323,69 +302,80 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* About Section */}
-      <section className="tech-about" id="about" aria-label="About AquaHack">
-        <div className="tech-about-container">
-          <motion.div 
-            className="tech-about-content"
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-          >
-            <h2>What is <span className="tech-gradient rainbow-text">AquaHack</span>?</h2>
-            <p>
-              AquaHack is a student-centric hackathon management platform designed to simplify the organization and participation of hackathons within educational institutions. Whether you're a student eager to showcase your skills or an admin planning the next big coding challenge, AquaHack provides a seamless and interactive experience.
-              <br /><br />
-              With dedicated dashboards for admins and students, features like team creation, live leaderboards, feedback systems, and automated evaluation, AquaHack transforms traditional hackathons into a smart, digital-first experience.
-              <br /><br />
-              <motion.span 
-                className="highlight"
-                initial={{ backgroundPosition: "0%" }}
-                animate={{ backgroundPosition: "100%" }}
-                transition={{ 
-                  duration: 2,
-                  repeat: Infinity,
-                  repeatType: "reverse"
-                }}
-              >
-                Our mission is to empower student innovators, foster collaboration, and bring technology-driven competitions to life on campus with ease and style.
-              </motion.span>
-            </p>
-          </motion.div>
+      {/* Glassmorphism About Section */}
+     <section className="tech-about" id="whatisaquahack" aria-label="About AquaHack">
+  <div className="tech-about-container">
+    <motion.div 
+      className="tech-about-content"
+      initial={{ opacity: 0, x: -50 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.7 }}
+      viewport={{ once: true }}
+    >
+      <h2>What is <span className="tech-gradient rainbow-text">AquaHack</span>?</h2>
+      <p>
+       AquaHack is a student-first platform that simplifies organizing and joining hackathons in colleges — fast, smooth, and interactive.
+        <br /><br />
+          With smart dashboards, team creation, live leaderboards, and auto-evaluation, AquaHack turns hackathons into a modern digital experience.
+        <br /><br />
+        <motion.span 
+          className="highlight"
+          initial={{ backgroundPosition: "0%" }}
+          animate={{ backgroundPosition: "100%" }}
+          transition={{ 
+            duration: 2,
+            repeat: Infinity,
+            repeatType: "reverse"
+          }}
+        >
+          Our mission is to empower student innovators, foster collaboration, and bring technology-driven competitions to life on campus with ease and style.
+        </motion.span>
+      </p>
+    </motion.div>
+    
+    <motion.div 
+      className="tech-about-image"
+      initial={{ opacity: 0, x: 50 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.7 }}
+      viewport={{ once: true }}
+      aria-hidden="true"
+    >
+      <div className="ai-hackathon-image">
+        {/* <div className="ai-glowing-frame"> */}
           
-          <motion.div 
-            className="tech-about-image"
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            aria-hidden="true"
-          >
-            <div className="hologram">
+          <img 
+           src="/images/about.jpg" 
+            className="ai-image"
+          />
+          {/* <div className="ai-connection-dots">
+            {[...Array(12)].map((_, i) => (
               <motion.div 
-                className="hologram-inner"
+                key={i}
+                className="connection-dot"
                 animate={{ 
-                  rotate: 360,
-                  background: [
-                    "conic-gradient(#ff00c8, #00ffff, #ff00c8)",
-                    "conic-gradient(#00ffff, #ff00c8, #00ffff)",
-                  ]
+                  opacity: [0.3, 1, 0.3],
+                  scale: [0.8, 1.2, 0.8]
                 }}
                 transition={{ 
-                  duration: 4,
+                  duration: 1.5,
                   repeat: Infinity,
-                  ease: "linear"
+                  delay: i * 0.1
                 }}
               />
-            </div>
-          </motion.div>
-        </div>
-      </section>
+            ))}
+          </div> */}
+        {/* </div> */}
+      </div>
+    </motion.div>
+  </div>
+</section>
 
-      {/* Hackathons Section */}
+     {/* Hackathons Section - Without Animations */}
       <section className="tech-hackathons" id="hackathons" aria-label="Upcoming hackathons">
-        <h2 className="blue-gradient-text">Upcoming Hackathons</h2>
+        {/* <h2>Upcoming <span className="tech-gradient">Hackathons</span></h2> */}
+       <h2 className="tech-heading-gradient">UPCOMING <span className="rainbow-anim-bold">Hackathons</span></h2>
+
 
         <div className="tech-hackathons-container">
           {hackathons.map((hack, idx) => (
@@ -397,9 +387,10 @@ const HomePage = () => {
               onClick={() => navigate(hack.path)}
               onKeyDown={(e) => e.key === 'Enter' && navigate(hack.path)}
               aria-label={`View details for ${hack.title}`}
+              style={{ height: '550px' }}
             >
               {idx === featuredHackathon && (
-                <div className="featured-badge" aria-hidden="true">
+                <div className="featured-badge">
                   🔥 Featured
                 </div>
               )}
@@ -407,14 +398,13 @@ const HomePage = () => {
               <div
                 className="hack-card-image"
                 style={{ backgroundImage: `url(${hack.image})` }}
-                aria-label={`${hack.title} banner`}
-                role="img"
-              />
+                aria-hidden="true"
+              ></div>
               
               <div className="hack-card-caption">
                 <h3>{hack.title}</h3>
                 
-                <div className="hack-card-dates">
+                {/* <div className="hack-card-dates">
                   <div className="date-item">
                     <span className="date-label">Start</span>
                     <span className="date-value">{hack.startDate}</span>
@@ -423,23 +413,22 @@ const HomePage = () => {
                     <span className="date-label">End</span>
                     <span className="date-value">{hack.endDate}</span>
                   </div>
-                </div>
+                </div> */}
                 
                 <p className="hack-card-description">{hack.description}</p>
                 
                 <div className="register-container">
-                  <button
+                  <p
                     className="register-text"
                     onClick={(e) => {
                       e.stopPropagation();
                       navigate(hack.path);
                     }}
-                    aria-label={`Register for ${hack.title}`}
                   >
                     {hack.desc} →
-                  </button>
+                  </p>
                   
-                  <div className="countdown-timer" aria-label="Time remaining">
+                  {/* <div className="countdown-timer">
                     <div className="countdown-item">
                       <span className="countdown-value">15</span>
                       <span className="countdown-label">Days</span>
@@ -452,7 +441,7 @@ const HomePage = () => {
                       <span className="countdown-value">42</span>
                       <span className="countdown-label">Min</span>
                     </div>
-                  </div>
+                  </div> */}
                 </div>
               </div>
               
@@ -465,111 +454,43 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Tracks Section */}
-     <section className="tech-tracks" id="tracks" aria-label="Hackathon tracks">
-  <motion.h2
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5 }}
-    viewport={{ once: true }}
-  >
-    <span style={{ color: "#00ff88" }}>Hack</span>{" "}
-    <span className="tech-gradient rainbow-text">Tracks</span>
-  </motion.h2>
-
-  <div className="tech-track-cards">
-    {tracks.map((track, idx) => (
-      <motion.div
-        key={idx}
-        className="tech-track-card"
-       // style={{ "--card-color": track.color }} // ✅ fixed this
-
-        whileHover={{
-          y: -15,
-          boxShadow: `0 10px 30px ${track.color}80`,
-        }}
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: idx * 0.1 }}
-        viewport={{ once: true }}
-        aria-label={`${track.title} track`}
-      >
-        <h3>{track.title}</h3>
-        <p>{track.desc}</p>
-        <div className="track-glow"></div>
-      </motion.div>
-    ))}
-  </div>
-</section>
-
-
-      {/* Footer */}
-      <footer className="reskill-footer" aria-label="Website footer">
-        <div className="footer-container">
-          <div className="footer-section contact-info">
-            <div className="logo-container">
-              <span className="footer-logo rainbow-text">AQUA</span>HACK
-            </div>
-            <p>For any queries or requests, feel free to reach out using the email below or via the connect button.</p>
-            <div className="footer-location">
-              <h4>India</h4>
-              <p><strong>Address:</strong> Lal Phatak Near ITBP Camp</p>
-              <p><strong>Email:</strong> pal028696@gmail.com</p>
-              <p><strong>Phone No:</strong> +91 6395074508</p>
-            </div>
-          </div>
-
-          <div className="footer-section quick-links">
-            <h4>Quick Links</h4>
-            <ul>
-              <li><a href="#about">About</a></li>
-              <li><a href="#tracks">Tracks</a></li>
-              <li><a href="#schedule">Schedule</a></li>
-              <li><a href="#faq">FAQ</a></li>
-              <li><a href="#">Community</a></li>
-            </ul>
-          </div>
-
-          <div className="footer-section hackathons">
-            <h4>Hackathons</h4>
-            <ul>
-              <li><a href="#">MSHACK</a></li>
-              <li><a href="#">Vistara Hackathon</a></li>
-              <li><a href="#">Ideathon</a></li>
-              <li><a href="#">Microsoft Code for future</a></li>
-              <li><a href="#">Assocham Launchpad</a></li>
-              <li><a href="#">Green Charcoal Hackathon</a></li>
-            </ul>
-          </div>
-
-          <div className="footer-section social">
-            <h4>Follow Us:</h4>
-            <div className="social-icons">
-              <a href="#" aria-label="Twitter"><div className="social-icon twitter"></div></a>
-              <a href="#" aria-label="LinkedIn"><div className="social-icon linkedin"></div></a>
-              <a href="#" aria-label="Facebook"><div className="social-icon facebook"></div></a>
-              <a href="#" aria-label="YouTube"><div className="social-icon youtube"></div></a>
-            </div>
-            <motion.button
-              whileHover={{ 
-                scale: 1.05,
-                background: "linear-gradient(45deg, #5865F2, #EB459E)"
-              }}
-              whileTap={{ scale: 0.95 }}
-              className="discord-button"
-              aria-label="Join our Discord community"
-            >
-              Join Our Discord
-            </motion.button>
-          </div>
-        </div>
+      {/* 3D Card Tracks Section with Enhanced Animations */}
+      <section className="tech-tracks" id="tracks" aria-label="Hack tracks">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+        >
+          <span style={{ color: "#00ff88" }}>Hack</span> <span className="tech-gradient rainbow-text">Tracks</span>
+        </motion.h2>
         
-        <div className="footer-bottom">
-          © 2025 Copyright: AquaHack | Designed with ❤️ for Innovators
+        <div className="tech-track-cards">
+          {tracks.map((track, idx) => (
+            <motion.div 
+              key={idx}
+              className="tech-track-card"
+              style={{ "--card-color": track.color }}
+              whileHover={{ 
+                y: -15,
+                boxShadow: `0 10px 30px ${track.color}80`
+              }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              viewport={{ once: true }}
+            >
+              <h3>{track.title}</h3>
+              <p>{track.desc}</p>
+              <div className="track-glow"></div>
+            </motion.div>
+          ))}
         </div>
-      </footer>
+      </section>
+
+      {/* Enhanced Footer with Gradient */}
+   
     </div>
   );
 };
-
 export default HomePage;

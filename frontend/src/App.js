@@ -22,13 +22,20 @@ import HackathonDetailPage from './pages/HackathonDetailPage';
 import SubmitProject from './pages/Student/projectSubmit'; 
 import ProjectSubmissions from './pages/Admin/ProjectSubmission';
 import AdminTeams from './pages/Admin/AdminTeam';
+import TeamPage from './pages/Aboutus/TeamPage';
+import Navbar from './pages/Foot-nav/Navbar';
+import Footer from './pages/Foot-nav/Footer';
+import Chatbot from './pages/Chatbot/Chatbot';
 
 function App() {
   return (
     <Router>
+      {/* Navbar and Footer will be visible on all pages */}
+      <Navbar />
+       {/* <Chatbot /> */}
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/login" element={ <Login />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/student/studentdash" element={<StudentDashboard />} />
@@ -38,30 +45,23 @@ function App() {
         <Route path="/admin/create-hackathon" element={<CreateHackathon />} />
         <Route path="/admin/hackathons" element={<AdminHackathons />} />
         <Route path="/admin/hackathons/:id/leaderboard" element={<Leaderboard />} />
-
         <Route path="/student/team-creation" element={<TeamCreation />} />
-        <Route path="/Student/participation" element={<Participation />} />
-        <Route path="/Student/feedback" element={<Feedback />} />
+        <Route path="/student/participation" element={<Participation />} />
+        <Route path="/student/feedback" element={<Feedback />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route path="/student/attempt/:id" element={<AttemptQuiz />} />
-       
-
-
-        
-<Route path="/student/hackathons" element={<StudentHackathons />} />
-=======
+        <Route path="/student/hackathons" element={<StudentHackathons />} />
         <Route path="/hackathons/:hackId" element={<HackathonDetailPage />} />
+        <Route path="/student/submit-project/:id" element={<SubmitProject />} />
+        <Route path="/admin/project-submissions/:id" element={<ProjectSubmissions />} />
+        <Route path="/register/:hackId" element={<Register />} />
+        <Route path="/admin/teams" element={<AdminTeams />} />
+        <Route path="/about-us" element={<TeamPage />} />
 
-<Route path="/student/submit-project/:id" element={<SubmitProject />} />
-<Route path="/admin/project-submissions/:id" element={<ProjectSubmissions />} />
-<Route path="/register/:hackId" element={<Register />} />
-<Route path="/admin/teams" element={<AdminTeams />} />
-
-
-
-
+        <Route path="/FAQ" element={<Chatbot />} />
       </Routes>
+      <Footer />
     </Router>
   );
 }

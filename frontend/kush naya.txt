@@ -1,0 +1,1 @@
+1-->Install FontAwesome if not already installed: npm install @fortawesome/react-fontawesome
